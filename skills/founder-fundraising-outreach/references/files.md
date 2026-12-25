@@ -19,7 +19,7 @@ The same format as [No Slop Pitch Deck](https://github.com/evalyze-ai/no-slop-pi
 
 `status` is one of `actual`, `signed`, `pilot`, `target`, `estimate`, `third_party`. The check wants the matching word near the number, so a pilot reads as a pilot.
 
-Honest rounding passes. $46,200 can be "$46K", "about $46K" or "over $45K". It can't be "about $50K".
+Honest rounding passes. $46,200 can be "$46K", "about $46K" or "over $45K". It can't be "about $50K". Say "a month" or "a year" in `what`, because the check uses it: a yearly price won't pass as monthly revenue.
 
 Names with a number in them ("Berth 2") go in `names`, so they aren't read as claims.
 

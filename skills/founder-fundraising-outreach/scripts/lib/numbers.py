@@ -83,10 +83,27 @@ def spelled(text):
             if m.group(1).lower() not in ("zero", "one", "hundred")]
 
 
+_FOLD = re.compile(rf"\b({'|'.join(w for w in _WORDS if ' ' not in w and w not in ('zero', 'one'))}|\d+)[- ]?fold\b|\b(doubled|tripled|quadrupled)\b", re.I)
+
+
+def folds(text):
+    """Growth said in words: 'fivefold', 'doubled'."""
+    return [(m.group(0), {"doubled": 2, "tripled": 3, "quadrupled": 4}.get((m.group(2) or "").lower()) or _WORDS.get((m.group(1) or "").lower()) or int(m.group(1))) for m in _FOLD.finditer(text)]
+
+
+_UNIT = re.compile(r"\d\s*(hour|day|week|month|year|minute|second|met(?:re|er)|mile|kilomet(?:re|er)|km|berth|tonne?|bed)s?\b", re.I)
+
+
+def _wrong_unit(number, fact, sentence):
+    """7.4 hours isn't "7 ports"."""
+    unit = _UNIT.search(str(fact.get("show") or ""))
+    return number.kind == "count" and unit is not None and not re.search(rf"\b{unit.group(1)}s?\b", sentence, re.I)
+
+
 def fact_numbers(fact):
     """Every value a fact can honestly be quoted as: its number, and the way the founder chose to show it."""
     shown = find(str(fact.get("show") or ""))
-    out = [(n.kind, n.value) for n in shown]
+    out = [(n.kind, n.value) for n in shown] + [("times", v) for _, v in folds(str(fact.get("show") or ""))]
     value = fact.get("value")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         out += [(k, float(value)) for k in ({n.kind for n in shown} or {"count"})]
@@ -96,14 +113,35 @@ def fact_numbers(fact):
 _METRIC = {"mrr": r"\bmrr\b|monthly recurring", "arr": r"\barr\b|annual(?:ly)? recurring|yearly recurring"}
 
 
-def match(number, facts, after=""):
-    """Facts this number could be. "MRR" or "ARR" next to it has to match too, so $50K of price can't pass as $50K of MRR."""
+_PER = r"(?:\s+(?!and\b|but\b|or\b)\w+){0,4}?\s*(?:(?:a|per|each|every)\s+|/\s?)"
+_PERIOD = {"month": rf"^(?:{_PER}(?:month|mo)\b|\s+monthly\b)", "year": rf"^(?:{_PER}(?:year|yr)\b|\s+(?:annually|yearly)\b)"}
+_PERIOD_BEFORE = {"month": r"\bmonthly\b(?:\s+\w+){0,4}\s*$", "year": r"\b(?:annual|yearly)\b(?:\s+\w+){0,4}\s*$"}
+_FACT_PERIOD = {"month": r"\bmonth|\bmrr\b", "year": r"\byear|\bannual|\byr\b|\barr\b"}
+
+
+def period(number, after):
+    """Whether an amount of money is said per month or per year."""
+    if number.kind != "money":
+        return ""
+    after = re.split(r"[.,;:?!](?:\s|$)", after)[0]
+    return next((p for p in _PERIOD if re.search(_PERIOD[p], after, re.I) or re.search(_PERIOD_BEFORE[p], number.before, re.I)), "")
+
+
+def fact_periods(key, fact):
+    text = f"{key.replace('_', ' ')} {fact.get('what', '')} {fact.get('show', '')}"
+    return {p for p, rx in _FACT_PERIOD.items() if re.search(rx, text, re.I)}
+
+
+def match(number, facts, after="", sentence=""):
+    """Facts this number could be. "MRR" or "a month" next to it has to fit too, so a $50K yearly price can't pass as $50K a month."""
     m = re.match(r"\s*(?:in |of )?(MRR|ARR)\b", after, re.I) or re.search(r"\b(MRR|ARR)\s+(?:is |of |at |hit |reached )?(?:now )?$", number.before, re.I)
     metric = m.group(1).lower() if m else ""
     out = []
     for k, f in facts.items():
         about = f"{k.replace('_', ' ')} {f.get('what', '')}"
         right = not metric or re.search(_METRIC[metric], about, re.I)
+        said, has = period(number, after), fact_periods(k, f)
+        right = right and not (said and has and said not in has) and not (sentence and _wrong_unit(number, f, sentence))
         if right and any(kind == number.kind and number.matches(v) for kind, v in fact_numbers(f)):
             out.append(k)
         elif metric == "arr" and re.search(_METRIC["mrr"], about, re.I) and any(kind == "money" and number.matches(v * 12) for kind, v in fact_numbers(f)):
@@ -111,7 +149,7 @@ def match(number, facts, after=""):
     return out
 
 
-_SMALL = set("the a an of in at by for to we us our who that with and or is are have has it its this on from now so per each every more than over about still today year month".split())
+_SMALL = set("the a an of in at by for to we us our who that with and or is are have has it its this on from now so per each every more than over about still today year month through another all been do does did our out".split())
 
 
 def _content(text):
@@ -121,13 +159,28 @@ def _content(text):
 
 def looks_like_another(number, keys, facts, sentence):
     """The number is in the file, and the words around it fit a different fact better. Returns (matched, better) or None."""
+    said = period(number, sentence[number.start + len(number.raw):])
+    if said and not any(fact_periods(k, facts[k]) for k in keys):  # "$6,800 a month" when that's a one-off cost
+        better = next((k for k in facts if said in fact_periods(k, facts[k]) and any(kind == "money" for kind, _ in fact_numbers(facts[k]))), None)
+        return (facts[keys[0]], facts[better]) if better else None
+    text = lambda k: _content(f"{k.replace('_', ' ')} {facts[k].get('what', '')}")
+    if number.kind == "percent":  # "gross margin is 34%" when 34% is something else
+        words = _content(sentence)
+        better = max((k for k in facts if k not in keys and any(kind == "percent" for kind, _ in fact_numbers(facts[k]))), key=lambda k: len(words & text(k)), default=None)
+        return (facts[keys[0]], facts[better]) if better and words & text(better) and not any(words & text(k) for k in keys) else None
     if number.kind != "count":
         return None
     near = _content(" ".join(re.split(r"[,.;:?!]\s|\n", sentence[number.start + len(number.raw):] + " ")[0].split()[:4]))  # "ports pay us"
     score = lambda k: len(near & _content(f"{k.replace('_', ' ')} {facts[k].get('what', '')}"))
     mine = max(keys, key=score)
     rival = max((k for k in facts if any(kind == "count" for kind, _ in fact_numbers(facts[k]))), key=score, default=mine)
-    return (facts[mine], facts[rival]) if score(rival) > score(mine) and score(rival) >= 2 else None
+    if score(rival) > score(mine) and score(rival) >= 2:
+        return facts[mine], facts[rival]
+    if near & {"pay", "customer", "client"}:  # "12 paying customers" when 12 is something else in the file
+        buyers = [k for k in facts if text(k) & {"pay", "customer", "client"} and any(kind == "count" for kind, _ in fact_numbers(facts[k]))]
+        if buyers and not set(buyers) & set(keys):
+            return facts[mine], facts[buyers[0]]
+    return None
 
 
 def closest(number, facts, n=2):

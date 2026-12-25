@@ -126,7 +126,7 @@ def _numbers(email, facts, r):
     for s in subject + email.sentences:
         about = lambda part: crawled._about(part, email.firm)
         for n in numbers.find(s, skip):
-            keys = numbers.match(n, facts.facts, s[n.start + len(n.raw):])
+            keys = numbers.match(n, facts.facts, s[n.start + len(n.raw):], s)
             if not keys:
                 if numbers.theirs(s, n.start, about):
                     continue
@@ -143,6 +143,9 @@ def _numbers(email, facts, r):
             if numbers.theirs(s, s.find(raw), about) or any(abs(v - value) < 1e-9 for f in facts.facts.values() for _, v in numbers.fact_numbers(f)):
                 continue
             r.add("FLAG", "numbers", f"\"{raw}\" isn't in {facts.path.split('/')[-1]}.", s, "Check it, then add it to the file so the deck and the emails agree.")
+        for raw, value in numbers.folds(s):
+            if not numbers.theirs(s, s.find(raw), about) and not any(kind == "times" and v == value for f in facts.facts.values() for kind, v in numbers.fact_numbers(f)):
+                r.add("FLAG", "numbers", f"\"{raw}\" isn't in {facts.path.split('/')[-1]}.", s, "Check it, then add it to the file so the deck and the emails agree.")
     r.ok("numbers", f"{good} numbers match the facts file" if good > 1 else "the one number matches the facts file" if good else "no numbers that need a source")
     r.ok("status", "pilots, targets and estimates are called what they are")
     if facts.as_of and (dt.date.today() - facts.as_of).days > 60:
@@ -157,6 +160,9 @@ def _status(n, facts, s, r):
     what = facts[0].get("what", "")
     if state == "pilot" and PAYING.search(s) and not re.search(LABEL["pilot"], s, I):
         r.add("FAIL", "status", f"{n.raw} is a pilot in your facts file, and this reads as paying customers.", s, "Call them pilots. An investor who checks will find out.")
+    elif state == "target" and n.kind == "money" and (re.search(r"\b(?:raised|closed|secured|completed)(?:\s+(?:a|an|our|the|over|about|around|nearly|almost|first))*\s*$", n.before, I)
+                                                       or re.match(r"\s*(?:\w+\s+)?(?:is\s+|has been\s+|already\s+)*(?:raised|closed|secured|in the bank)\b", s[n.start + len(n.raw):], I)):
+        r.add("FAIL", "status", f"{n.raw} is what you're aiming for in your facts file, and this says you already have it.", s, "Say you're raising it. Money that isn't signed isn't raised.")
     elif not re.search(LABEL.get(state, "."), s, I):
         r.add("FLAG", "status", f"{n.raw} ({what}) is marked \"{state}\" in your facts file, and nothing here says so.", s, "Add the word that makes it true.")
 

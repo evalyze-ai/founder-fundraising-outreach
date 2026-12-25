@@ -53,7 +53,7 @@ FLAG  subject: The subject talks about the raise.
 FLAG  vague-traction: No number behind this.
 ```
 
-It also stops an email that says you met when you didn't, names a referral nobody gave, has the wrong first name, says "attached" with nothing attached, goes to someone who already said no, or goes to a second person at a firm while the first is still thinking.
+It also stops an email that says you met when you didn't, names a referral nobody gave, says you've raised money you're still asking for, has the wrong first name, says "attached" with nothing attached, goes to someone who already said no, or goes to a second person at a firm while the first is still thinking.
 
 A FAIL is wrong. A FLAG is yours to decide. READ means no check can judge the line, so you should. If something couldn't be checked, it says NOT RUN. There's no score, and it never guesses who wrote an email.
 
@@ -153,7 +153,7 @@ skills/founder-fundraising-outreach/
   references/            picking investors, intros, first emails, crawled lines, replies, diligence, sending, evidence
   scripts/outreach.py    list, paths, check, batch, reply, compare, luck
 examples/berthwell/      an invented company's list, intros, emails and facts
-tests/                   72 tests, the 129 lines above, and prompts to try by hand
+tests/                   75 tests, the 129 lines above, and prompts to try by hand
 ```
 
 Got an email that came out wrong? [Open an issue](https://github.com/evalyze-ai/founder-fundraising-outreach/issues) and change the names first. We make the changes ourselves and name you in the [changelog](CHANGELOG.md) if yours goes in. [CONTRIBUTING.md](CONTRIBUTING.md) says what helps most.

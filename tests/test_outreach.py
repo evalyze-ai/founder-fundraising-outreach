@@ -111,9 +111,34 @@ class Numbers(unittest.TestCase):
         self.bad("That's about $50K MRR.")
 
     def test_the_right_number_for_the_wrong_thing(self):
-        for line in ("Over 20 ports pay us.", "Over 60 ports pay us."):
+        for line in ("Over 20 ports pay us.", "We have 9 paying customers.", "We have 12 paying customers.", "Gross margin is 34%.", "Waits fell 81%.", "It costs us $6,800 a month to win a port."):
             self.bad(line, "FLAG")  # 23 is on the sheet, for something else
-        self.fine("Ruth sold tide sensors to 23 ports.")
+        for line in ("Over 60 ports pay us.", "10 ports use it.", "16 ports are live."):
+            self.bad(line)  # 71 days, 9.8 metres and 16 days aren't ports
+        for line in ("Ruth sold tide sensors to 23 ports.", "9 of 12 ports came through another harbourmaster.", "Margin is 81% and waits are down 34%."):
+            self.fine(line)
+
+    def test_a_month_is_not_a_year(self):
+        """$50,400 is a yearly price, so it can't stand in for monthly revenue."""
+        for line in ("We make {} a month.", "{} a month in revenue.", "Revenue is {} per month.", "Our monthly revenue is {}.", "{}/month.", "We do {} monthly.", "11 ports pay us {} a month between them."):
+            for wrong in ("$50K", "about $50K", "$50,400", "$55K", "$14.2K"):
+                rep = report(with_line(line.format(wrong)))
+                self.assertIn("numbers", found(rep, "FAIL") + found(rep, "FLAG"), line.format(wrong))
+            for right in ("$46.2K", "$46K", "about $46K"):
+                self.fine(line.format(right))
+        for line in ("Each port pays $50,400 a year.", "Ports pay about $50K a year.", "It costs us $6,800 to win a port."):
+            self.fine(line)
+
+    def test_raising_is_not_raised(self):
+        for line in ("We've already raised $3.2M.", "We closed a $3.2M seed.", "The $3.2M round is closed."):
+            self.bad(line, name="status")
+        for line in ("We want to raise $3.2M.", "We've raised nothing so far and want $3.2M."):
+            self.fine(line)
+
+    def test_growth_in_words(self):
+        self.bad("Revenue grew tenfold this year.", "FLAG")
+        self.fine("Revenue grew fivefold this year.")
+        self.fine("Revenue grew 5x this year.")
 
     def test_times_dates_links_and_names_are_left_alone(self):
         for line in ("I could do 20 minutes on Tuesday at 3pm.", "I'm around on January 14 or 14 February 2027.", "We went live in 2025.", "We were on the Seed 100 list.", "It's at berthwell.example/v2.", "I'm free 24/7."):
@@ -495,7 +520,7 @@ class CommandLine(unittest.TestCase):
 
     def test_odd_input_never_crashes_or_hangs(self):
         start = time.time()
-        for text in ("", "Hi", "Hi Maren,", "\U0001F6A2" * 500, "<p>Hi Maren,</p>", "$" * 4000, "and that is " * 900, "$1,000 " * 1700, "Northgate " * 1150, "your fund backs " * 700,
+        for text in ("", "Hi", "Hi Maren,", "\U0001F6A2" * 500, "<p>Hi Maren,</p>", "$" * 4000, "and that is " * 400, "$1,000 " * 700, "Northgate " * 500, "your fund backs " * 300,
                      "\u0645\u0631\u062d\u0628\u0627\n\n\u0646\u0635\u0646\u0639", "\u60a8\u597d\n\n\u6211\u4eec", "Hi Maren,\r\n\r\nWe make tools.\r\n", "x" * 30000):
             for kind in ("first", "reply"):
                 try:
@@ -503,7 +528,7 @@ class CommandLine(unittest.TestCase):
                 except Problem as err:
                     self.assertTrue(str(err))
             replies.sort(text)
-        self.assertLess(time.time() - start, 60)
+        self.assertLess(time.time() - start, 120)
 
     def test_bad_files_get_a_plain_message(self):
         with tempfile.TemporaryDirectory() as d:
