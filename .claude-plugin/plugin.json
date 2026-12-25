@@ -1,0 +1,10 @@
+{
+  "name": "founder-fundraising-outreach",
+  "version": "1.0.0",
+  "description": "Helps founders write to investors: who to write to, a warm way in, an email in their own words, and a check of every number and claim before it goes out.",
+  "author": {"name": "Evalyze", "url": "https://www.evalyze.ai"},
+  "homepage": "https://github.com/evalyze-ai/founder-fundraising-outreach",
+  "repository": "https://github.com/evalyze-ai/founder-fundraising-outreach",
+  "license": "MIT",
+  "keywords": ["fundraising", "startup", "founders", "investors", "cold-email", "outreach", "venture-capital", "seed"]
+}

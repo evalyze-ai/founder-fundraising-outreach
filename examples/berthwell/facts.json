@@ -1,0 +1,423 @@
+{
+  "company": "Berthwell",
+  "fictional": "Berthwell is an invented company. Every person, firm, name and number here is made up to show how the skill works. This is the same facts file the No Slop Pitch Deck example uses, plus the \"outreach\" part at the end.",
+  "stage": "seed",
+  "as_of": "2026-11-30",
+  "facts": {
+    "ports_live": {
+      "value": 11,
+      "show": "11",
+      "what": "ports paying for the berth plan",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Billing ledger, exported 2026-12-01"
+    },
+    "ports_signed": {
+      "value": 3,
+      "show": "3",
+      "what": "ports with a signed contract that aren't live yet",
+      "as_of": "2026-11-30",
+      "status": "signed",
+      "source": "Signed contracts folder"
+    },
+    "ports_started": {
+      "value": 12,
+      "show": "12",
+      "what": "ports that have ever paid",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Billing ledger"
+    },
+    "mrr": {
+      "value": 46200,
+      "show": "$46.2K",
+      "what": "monthly recurring revenue, US dollars",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Billing ledger",
+      "series": {
+        "Jan": 9.1,
+        "Feb": 11.4,
+        "Mar": 14.0,
+        "Apr": 17.2,
+        "May": 19.8,
+        "Jun": 23.5,
+        "Jul": 27.9,
+        "Aug": 31.6,
+        "Sep": 36.0,
+        "Oct": 41.3,
+        "Nov": 46.2
+      }
+    },
+    "mrr_jan": {
+      "value": 9100,
+      "show": "$9.1K",
+      "what": "monthly recurring revenue in January 2026",
+      "as_of": "2026-01-31",
+      "status": "actual",
+      "source": "Billing ledger"
+    },
+    "price_year": {
+      "calc": "mrr * 12 / ports_live",
+      "show": "$50,400",
+      "what": "average paid per port per year",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Billing ledger, November 2026 run rate"
+    },
+    "wait_before": {
+      "value": 7.4,
+      "show": "7.4 hours",
+      "what": "average wait at anchor, first six ports, Jul to Sep 2025",
+      "as_of": "2025-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    },
+    "wait_after": {
+      "value": 4.9,
+      "show": "4.9 hours",
+      "what": "average wait at anchor, same six ports, Jul to Sep 2026",
+      "as_of": "2026-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    },
+    "wait_calls": {
+      "value": 1240,
+      "show": "1,240",
+      "what": "ship calls in the comparison",
+      "as_of": "2026-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    },
+    "wait_cut": {
+      "calc": "(wait_before - wait_after) / wait_before * 100",
+      "show": "34%",
+      "what": "cut in average wait",
+      "as_of": "2026-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    },
+    "wait_ports": {
+      "value": 6,
+      "show": "six",
+      "what": "ports with a full year of logs before and after",
+      "as_of": "2026-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    },
+    "incident_wait": {
+      "value": 11.33,
+      "show": "11 hours 20 minutes",
+      "what": "time the Marit Solveig waited at anchor on 14 September 2025",
+      "as_of": "2025-09-14",
+      "status": "actual",
+      "source": "Harbour log, shared with permission"
+    },
+    "incident_cost": {
+      "value": 14200,
+      "show": "$14,200",
+      "what": "claim for the lost charter time, fuel and a dock crew sent home",
+      "as_of": "2025-09-14",
+      "status": "actual",
+      "source": "Ship agent's claim to the port"
+    },
+    "ports_reachable": {
+      "value": 1930,
+      "show": "1,930",
+      "what": "ports with 5 to 50 berths in the 41 countries we can sell to",
+      "as_of": "2026-10-15",
+      "status": "estimate",
+      "source": "Our count from public port registers"
+    },
+    "market_first": {
+      "calc": "ports_reachable * price_year",
+      "show": "$97.3M",
+      "what": "a year if every one of those ports paid today's average",
+      "as_of": "2026-11-30",
+      "status": "estimate",
+      "source": "Ports counted times price paid"
+    },
+    "calls_year": {
+      "value": 3100000,
+      "show": "3.1 million",
+      "what": "ship calls a year at those ports",
+      "as_of": "2026-10-15",
+      "status": "estimate",
+      "source": "Our count from public port registers"
+    },
+    "call_fee": {
+      "value": 38,
+      "show": "$38",
+      "what": "fee per call for tug and pilot booking, being tested at two ports",
+      "as_of": "2026-11-30",
+      "status": "pilot",
+      "source": "Test price at two ports"
+    },
+    "market_second": {
+      "calc": "calls_year * call_fee",
+      "show": "$118M",
+      "what": "a year from tug and pilot booking at the test price",
+      "as_of": "2026-11-30",
+      "status": "estimate",
+      "source": "Calls counted times test price"
+    },
+    "referred": {
+      "value": 9,
+      "show": "9",
+      "what": "of 12 ports introduced by another harbourmaster",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Deal records"
+    },
+    "sales_days": {
+      "value": 71,
+      "show": "71 days",
+      "what": "median from first call to signature",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Deal records"
+    },
+    "setup_days": {
+      "value": 16,
+      "show": "16 days",
+      "what": "median from signature to first live plan",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Onboarding records"
+    },
+    "cac": {
+      "value": 6800,
+      "show": "$6,800",
+      "what": "sales and travel cost per port won",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Expense ledger, 2026"
+    },
+    "margin": {
+      "value": 81,
+      "show": "81%",
+      "what": "gross margin after hosting, tide data and support",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Management accounts, Sep to Nov 2026"
+    },
+    "raise": {
+      "value": 3200000,
+      "show": "$3.2M",
+      "what": "seed round",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Board plan, December 2026"
+    },
+    "use_product": {
+      "value": 1500000,
+      "show": "$1.5M",
+      "what": "product and engineering",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "use_ports": {
+      "value": 1100000,
+      "show": "$1.1M",
+      "what": "sales and port set-up",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "use_tugs": {
+      "value": 600000,
+      "show": "$0.6M",
+      "what": "tug and pilot booking test",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "uses_total": {
+      "calc": "use_product + use_ports + use_tugs",
+      "show": "$3.2M",
+      "what": "uses added up",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "runway": {
+      "value": 22,
+      "show": "22 months",
+      "what": "time the round covers at the planned spend",
+      "as_of": "2026-12-01",
+      "status": "target",
+      "source": "Cash model, December 2026"
+    },
+    "goal_ports": {
+      "value": 30,
+      "show": "30",
+      "what": "paying ports",
+      "as_of": "2027-12-31",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "goal_tug_ports": {
+      "value": 5,
+      "show": "five",
+      "what": "ports billing tugs and pilots through us",
+      "as_of": "2027-12-31",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "goal_mrr": {
+      "value": 160000,
+      "show": "$160K",
+      "what": "monthly recurring revenue",
+      "as_of": "2028-09-30",
+      "status": "target",
+      "source": "Board plan"
+    },
+    "ines_years": {
+      "value": 8,
+      "show": "eight years",
+      "what": "Ines's time as a harbourmaster",
+      "as_of": "2024-06-30",
+      "status": "actual",
+      "source": "Ines"
+    },
+    "ines_calls": {
+      "value": 2100,
+      "show": "2,100",
+      "what": "ship calls a year she planned by hand",
+      "as_of": "2024-06-30",
+      "status": "actual",
+      "source": "Ines"
+    },
+    "tom_flights": {
+      "value": 640,
+      "show": "640",
+      "what": "flights a day scheduled by the ground crew system Tom built",
+      "as_of": "2023-12-31",
+      "status": "actual",
+      "source": "Tom"
+    },
+    "ruth_ports": {
+      "value": 23,
+      "show": "23",
+      "what": "ports Ruth sold tide sensors to",
+      "as_of": "2025-03-31",
+      "status": "actual",
+      "source": "Ruth"
+    },
+    "port_size": {
+      "show": "5 to 50 berths",
+      "what": "size of port we sell to",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Sales criteria"
+    },
+    "countries": {
+      "value": 41,
+      "show": "41 countries",
+      "what": "places where we can sell without a local partner",
+      "as_of": "2026-10-15",
+      "status": "estimate",
+      "source": "Legal review, October 2026"
+    },
+    "draught": {
+      "value": 9.8,
+      "show": "9.8 metres",
+      "what": "draught of the Marit Solveig",
+      "as_of": "2025-09-14",
+      "status": "actual",
+      "source": "Harbour log"
+    },
+    "lost_deals": {
+      "value": 7,
+      "show": "seven",
+      "what": "deals lost since January 2026",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Deal records"
+    },
+    "lost_board": {
+      "value": 5,
+      "show": "five",
+      "what": "of those lost deals that stayed on the whiteboard",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Deal records"
+    },
+    "tug_paid": {
+      "show": "Three of nine",
+      "what": "tug firms at the two test ports that have paid the fee",
+      "as_of": "2026-11-30",
+      "status": "pilot",
+      "source": "Test billing records"
+    },
+    "incident_hours": {
+      "value": 11.33,
+      "show": "11 hours",
+      "what": "the same wait, rounded for the headline",
+      "as_of": "2025-09-14",
+      "status": "actual",
+      "source": "Harbour log, shared with permission"
+    },
+    "growth": {
+      "calc": "mrr / mrr_jan",
+      "show": "fivefold",
+      "what": "growth in monthly revenue, January to November 2026",
+      "as_of": "2026-11-30",
+      "status": "actual",
+      "source": "Billing ledger"
+    },
+    "wait_third": {
+      "calc": "(wait_before - wait_after) / wait_before",
+      "show": "a third",
+      "what": "cut in average wait, rounded for the headline",
+      "as_of": "2026-09-30",
+      "status": "actual",
+      "source": "Port call logs"
+    }
+  },
+  "same": [
+    [
+      "raise",
+      "uses_total"
+    ]
+  ],
+  "gaps": [
+    {
+      "need": "Written permission to name the port on slide 2",
+      "why": "The harbour log is identifiable to anyone in the trade",
+      "who": "Ines"
+    },
+    {
+      "need": "Second winter of retention data",
+      "why": "Investors will ask whether ports pause contracts when ice closes them",
+      "who": "Ruth"
+    }
+  ],
+  "names": [
+    "Berth 2"
+  ],
+  "outreach": {
+    "sender": {
+      "name": "Ines",
+      "email": "ines@berthwell.example",
+      "country": "UK"
+    },
+    "confirmed": {
+      "met": [
+        "Dele Marsh"
+      ],
+      "events": [
+        "Small Ports Day"
+      ],
+      "referrals": [
+        "Sofia Renn"
+      ],
+      "customers_we_can_name": [],
+      "commitments": [],
+      "lead": "",
+      "deadline": "",
+      "oversubscribed": false
+    }
+  }
+}

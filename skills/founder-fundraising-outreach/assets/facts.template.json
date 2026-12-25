@@ -1,0 +1,39 @@
+{
+  "company": "Your company",
+  "stage": "pre-seed",
+  "as_of": "2026-01-31",
+  "facts": {
+    "customers_paying": {
+      "value": null,
+      "show": "[FOUNDER INPUT NEEDED: paying customers]",
+      "what": "customers who have paid at least once and are still active",
+      "as_of": "",
+      "status": "actual",
+      "source": ""
+    },
+    "raise": {
+      "value": null,
+      "show": "[FOUNDER INPUT NEEDED: amount]",
+      "what": "this round",
+      "as_of": "",
+      "status": "target",
+      "source": ""
+    }
+  },
+  "same": [],
+  "names": [],
+  "gaps": [],
+  "outreach": {
+    "sender": {"name": "", "email": "", "country": ""},
+    "confirmed": {
+      "met": [],
+      "events": [],
+      "referrals": [],
+      "customers_we_can_name": [],
+      "commitments": [],
+      "lead": "",
+      "deadline": "",
+      "oversubscribed": false
+    }
+  }
+}

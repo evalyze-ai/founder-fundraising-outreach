@@ -1,0 +1,7 @@
+name,firm,role,role_checked,source,stage,region,sector,cheque,limits,conflict,portfolio,takes,deck,hook,hook_date,status,last_contact,country,email,notes
+Maren Holt,Tarn & Oak Ventures,Partner,2026-12-10,https://tarnandoak.example/team,seed,UK and Nordics,logistics,$500K to $1.5M,,,Loadline; Northfold,email,,Backed a freight company (Loadline),2025-11-04,new,,UK,maren@tarnandoak.example,
+Idris Vane,Quayfield Capital,Principal,2026-12-12,https://quayfield.example/people,seed,Europe,industrial software,$1M to $2M,,,Millrace,email,,,,new,,UK,idris@quayfield.example,
+Petra Sund,Marl Street Capital,Partner,2026-12-12,https://marlstreet.example/about,pre-seed and seed,Nordics,marine and energy,$250K to $750K,Mostly Nordic companies,,Skerry,email,no attachments please,,,new,,,petra@marlstreet.example,Their page says no attachments
+Dele Marsh,Copper Wharf Angels,Angel,2026-12-14,https://copperwharf.example/members,seed,UK,logistics,$25K to $100K,,,,email,,Met at Small Ports Day,2026-10-02,meeting,2026-12-09,UK,dele@copperwharf.example,
+Tomas Berg,Ferrant Partners,Partner,2026-12-11,https://ferrant.example/apply,seed,Europe,logistics,$1M to $3M,,,,form,yes,,,new,,,,Form asks for the deck
+Lena Okoro,Halyard Fund,Partner,2026-08-02,https://halyard.example/team,seed,UK,logistics,$1M,,Backs QuayPlan (terminal planning software),QuayPlan,email,,,,new,,UK,lena@halyard.example,Read what QuayPlan does first

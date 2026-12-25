@@ -1,0 +1,12 @@
+{
+  "name": "evalyze-outreach",
+  "interface": {"displayName": "Evalyze outreach"},
+  "plugins": [
+    {
+      "name": "founder-fundraising-outreach",
+      "source": {"source": "local", "path": "./"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# investor lists and private numbers stay out of git
+/facts.json
+/investors.csv
+/emails/
+Connections.csv

@@ -1,164 +1,161 @@
 # Founder Fundraising Outreach
 
-A Claude skill that helps founders write investor outreach that actually gets replies, and reads like a human wrote it.
+A free skill for Claude, Claude Code, Codex, Cursor and other AI agents. It helps founders write to the right investors, in their own words, with numbers that match the deck.
 
-Cold emails to VCs that don't get deleted. Follow-ups that add real progress instead of nagging. Replies to investor questions that don't fumble valuation or traction. Due diligence prep that surfaces gaps before investors do. Post-meeting recaps within the 24-hour window. Pipeline stall recovery scripts that work without faking competitive tension.
+```bash
+npx skills add evalyze-ai/founder-fundraising-outreach
+```
 
-Built for founders raising pre-seed through Series B.
+Then say "help me write to this investor", or paste a reply and say "what do I say back?". Using the Claude app or something else? [See all the ways to install it](#install).
 
----
+![Two emails from the same invented founder to the same invented investor, with the investor's thoughts in the margin. Before: a line about her own fund gets "I know. I work there." and 14 customers gets "Your deck says 11." After: a plain email about small ports gets "Go on then."](docs/images/before-after.png)
 
-## The problem
+*Same founder, same investor, both invented. We wrote the left email by hand from habits investors complain about, and the notes in the margin are ours. You can open [the before](examples/berthwell/before/maren-holt.md), [the after](examples/berthwell/emails/1-maren-holt.md) and [the facts](examples/berthwell/facts.json) they were checked against.*
 
-Most founder cold emails to VCs get deleted in 5 seconds. The reason isn't the company. It's the email.
-
-Four patterns kill them:
-
-1. **Generic personalization.** "I admire your portfolio" tells the partner you mass-mailed.
-2. **Vague traction.** "Strong growth" reads as "no growth."
-3. **No specific ask.** "Let me know if you're interested" gets ignored.
-4. **Reads as AI.** In 2026 investors filter for generated text and stop reading the second they catch it. Paul Graham said publicly he stops reading founder emails the moment he recognizes AI, because it feels like being lied to. Several funds have asked founders outright to stop sending AI-written pitches. The best email in the world still fails if the reader clocks it as generated.
-
-Most fundraising advice is too high-level to fix any of this. Templates produce emails that read templated. Coaches charge thousands per session. AI tools cheerfully invent investor podcasts that don't exist and burn the founder's reputation.
-
-This skill is built around what actually works at the seed and Series A level, drawn from public examples of cold emails that got founders funded (Mapistry, Box, the playbooks Jason Lemkin and Mark Suster have published) and the structural patterns of how real fundraises run.
+Made by [Evalyze](https://www.evalyze.ai/?utm_source=github&utm_medium=readme&utm_campaign=founder-fundraising-outreach), where early-stage founders find and reach investors. MIT licensed.
 
 ---
 
-## What it does
+## Why it exists
 
-Eight modes, all routed from the same shared inputs:
+About nine in ten first emails to investors get no reply from a person. That's [our own data](https://www.evalyze.ai/state-of-early-stage-fundraising/2026), from emails founders sent in autumn 2026.
 
-1. **Cold email** — first-touch outreach, calibrated to recipient (institutional partner vs. operator angel vs. solo angel)
-2. **Follow-up sequence** — full 3-message chain with timing rules, plus optional re-engagement
-3. **Reply to investor inquiries** — deck requests, traction questions, valuation deflection, round status, polite pass, adversarial pushback
-4. **Due diligence prep** — 5 Ts framework, gap-flagging, complete data room checklist
-5. **Review and rewrite** — diagnose what's wrong with a draft and fix it, with explanations so the founder learns the pattern
-6. **Mass outreach** — parameterized template with three research tiers (A: 20+ min bespoke, B: 10 min, C: 5 min)
-7. **Post-meeting recap** — high-leverage 24-hour recap, calibrated to how the meeting actually went
-8. **Pipeline stall recovery** — Script A (soft re-engage) and Script B (force a decision, only with real verifiable pressure)
+Most tools answer that by writing more emails, with more research in each one. So investors now get a lot of messages that know their fund size, their old jobs and what they said on a podcast. The facts are right and the email still reads like a machine wrote it, because no person talks to a stranger that way.
 
----
+This skill does less of that. It starts with who you're writing to, looks for someone who can introduce you, and only then writes, starting from what you said. Then a script checks it.
 
-## What makes it different
+## Lines that sound crawled
 
-**Built to never read as AI.** This is the v0.10 headline. The skill treats sounding human as the top priority, above every other rule. It researches like a machine and writes like a founder typing between meetings: short, one proof point, a plain ask, uneven rhythm, no performance. It ships with a seven-layer field guide to the tells (words, phrases, constructions, punctuation, rhythm, theme, and the meta-tells that survive word-scrubbing) in `references/anti-ai-tells.md`, and runs a scrub pass on every draft before you see it. The reason this leads the list is the fourth failure pattern above. A perfect email still dies if the reader thinks a bot wrote it.
+This is the check we haven't found anywhere else. The line is true, it's specific, and nobody would say it out loud:
 
-**The fabrication rule.** The skill never invents investor content (posts, podcasts, theses, portfolio companies) or founder facts (background, commits, customers, metrics). When information is missing, it surfaces a visible placeholder instead of guessing. This protects founders from sending emails referencing essays the investor never wrote.
+> Tarn & Oak writes $500K cheques into seed-stage logistics companies, and that's exactly where we are.
 
-**Voice calibration by recipient.** A cold email to Sarah Tavel at Bessemer should not read identical to a cold email to James Currier at NFX. The skill flexes between institutional, operator-angel, and solo-angel voice. Three archetypes, three tones, drawn from how those investors actually read.
+She knows. She works there. Here's how you'd say it if you'd simply noticed:
 
-**Refuses to fake competitive tension.** When a founder wants to use Script B (force-a-decision) without real pressure (no committed term sheet, no anchored close date), the skill refuses to draft it and explains why. Faked urgency is verifiable in two phone calls; real urgency closes rounds.
+> I saw you backed a freight company a while back, so you may already know how much of this still runs on paper.
 
-**Self-audits every draft.** Before showing output to the founder, the skill runs five checks: fabrication, word count, subject line quality, tone-flex (lines that condescend to the investor), and specificity (claims that need to be backed). If anything fails, it fixes it or surfaces it.
+The rule is to name it the way you'd remember it, say why it made you write, or leave it out. [The guide](skills/founder-fundraising-outreach/references/sounds-crawled.md) has the patterns and when to ignore them. It only ever warns you, because sometimes you did work for her.
 
----
+We tried to break it. On [65 template lines it had never seen](tests/crawled-lines.md), it caught 23 first time, and it wrongly flagged 7 of 64 plain ones. It knows those shapes now, and new ones will still get past it. So every other line about the investor comes back marked READ, for you to judge.
 
-## Before / after
+## What it catches
 
-A real example of what the skill produces, given a 261-word draft a founder pasted in.
+From the email on the left (shortened):
 
-**Before (the founder's draft):**
+```
+FAIL  numbers: 14 isn't in facts.json. Closest: ports that have ever paid: 12.
+FAIL  numbers: $50K isn't in facts.json. Closest: monthly recurring revenue: $46.2K.
+FAIL  claims: Says the round is oversubscribed or nearly full.
+FLAG  crawled: Tells them about their own fund. Then turns it neatly into the pitch.
+FLAG  crawled: Repeats what they said back to them.
+FLAG  crawled: Congratulates a stranger.
+FLAG  subject: The subject talks about the raise.
+FLAG  vague-traction: No number behind this.
+```
 
-> Subject: Disrupting the future of work with AI
->
-> I hope this message finds you well. I'm David Park, founder and CEO of Helix, a revolutionary AI platform that's transforming how legal professionals work. Our world-class team consists of myself (formerly an engineer at Google, with deep expertise in machine learning) and my co-founder Anjali, who brings best-in-class product chops from her time at Asana. We're building a holistic, end-to-end ecosystem that seamlessly leverages cutting-edge AI to supercharge the entire legal research workflow [...continues for 261 words...]
+It also stops an email that says you met when you didn't, names a referral nobody gave, has the wrong first name, says "attached" with nothing attached, goes to someone who already said no, or goes to a second person at a firm while the first is still thinking.
 
-**After (the skill's rewrite):**
+A FAIL is wrong. A FLAG is yours to decide. READ means no check can judge the line, so you should. If something couldn't be checked, it says NOT RUN. There's no score, and it never guesses who wrote an email.
 
-> Subject: AI legal research for mid-market firms, $48K MRR
->
-> Hi John,
->
-> >>> PERSONALIZATION HOOK: read John's recent post on vertical AI. Pull one specific phrase and replace this line. Skill won't invent one. <
->
-> Helix is AI legal research for mid-market law firms (50-300 attorneys). Not big-law, not solos. The legal data, workflow, and buying motion at that firm size are not what most legal-tech is built for.
->
-> Where we are:
-> - $48K MRR, 14 paying firms, 91% retention
-> - Two AmLaw 200 firms in active pilot
->
-> Team: I'm ex-Google ML engineer, my co-founder Anjali is ex-Asana product.
->
-> Raising $2M seed, $700K soft-circled from legal-tech angels.
->
-> 25 minutes next week?
->
-> >>> CALENDLY: paste your link <
->
-> Deck: docsend.com/view/helix-deck
->
-> David Park
+## The deck and the emails share one set of facts
 
-75 words instead of 261. Zero buzzwords instead of 12+. Specific traction instead of vague "interest." A real ask instead of "looking forward to hearing back."
+If you use our deck skill, [No Slop Pitch Deck](https://github.com/evalyze-ai/no-slop-pitch-deck), both read the same `facts.json`. Change your revenue once and an old number in an email fails the check. A pilot stays a pilot in both.
 
-The skill explains every change in a "why this works" section so the founder learns the pattern, not just gets one email.
+## What it does, in order
 
----
+1. **Who.** Checks your list for people who can't invest, moved firms, take forms only, or backed a competitor.
+2. **Way in.** Compares your team's own LinkedIn exports with the list and shows who might introduce you. It writes the ask and the note to forward.
+3. **Write.** Asks you three questions and trims your answers. It won't fill gaps with things you didn't say.
+4. **Check.** One email, or a whole batch, where it spots the same move repeated down the list.
+5. **Follow up once.** With something new if there is something new.
+6. **Answer.** Sorts the reply and drafts yours. "We'll pass, but happy to chat" is a no, and it reads it as one.
+7. **Find out why nobody's answering.** After 8 emails with no reply, the answer is often luck. It does the maths.
+
+It drafts and you send. It never connects to your inbox or scrapes anyone.
 
 ## Install
 
-The skill is packaged as a single `.skill` file you can install in Claude.
+**Any agent that supports skills** (Claude Code, Codex, Cursor, Gemini CLI and others):
 
-1. Download [`founder-fundraising-outreach.skill`](./founder-fundraising-outreach.skill) from this repo
-2. In Claude, go to Settings → Capabilities → Skills
-3. Click "Install skill" and select the downloaded file
-4. The skill triggers automatically when you mention raising, pitching investors, sending decks, getting passed on, post-meeting recaps, investor going silent, or paste an investor email asking for a reply
+```bash
+npx skills add evalyze-ai/founder-fundraising-outreach
+```
 
-You can also install it in Claude Code, or browse the source files directly in this repo if you want to read what the skill does before installing.
+**Or paste this into your agent** and let it do the work:
 
----
+```
+Install the founder-fundraising-outreach skill from https://github.com/evalyze-ai/founder-fundraising-outreach
+```
 
-## How to use it
+**Claude Code, as a plugin:**
 
-Just talk to Claude naturally. The skill handles the rest.
+```
+/plugin marketplace add evalyze-ai/founder-fundraising-outreach
+/plugin install founder-fundraising-outreach@evalyze-outreach
+```
 
-Examples that trigger it:
+**Codex, as a plugin:**
 
-- "Help me write a cold email to Sarah Tavel at Bessemer"
-- "Investor went silent for two weeks, what do I send"
-- "VC asked for our data room, what do I send back"
-- "Just had a meeting with Foundation, help me send the recap"
-- "Improve this fundraising email" (paste your draft)
-- "Mass outreach for our seed round, 40 investors"
-- "Make this sound human" (paste any draft)
-- "Does this sound like AI"
+```bash
+codex plugin marketplace add evalyze-ai/founder-fundraising-outreach
+codex plugin add founder-fundraising-outreach@evalyze-outreach
+```
 
-As of v0.10 the skill also fires on general email tasks, not just fundraising. If you paste any message and ask to rewrite it so it reads human, or to check whether it sounds AI-generated, it will handle that too.
+**Claude app:** download [`founder-fundraising-outreach.zip`](founder-fundraising-outreach.zip), then open Plugins in Claude's sidebar, choose Add, then Upload plugin. If your sidebar still says Customize, go to Customize, then Skills, and upload it there. Code execution needs to be on for the checks. [Anthropic's guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude) has the current steps.
 
-The skill will ask for the inputs it needs (company one-liner, traction, target investor, etc.) and run a pre-flight check before drafting so you know whether your email is structurally strong, medium, or thin given the inputs.
+The checks need Python 3.9 or later and nothing else. Without it, the skill still interviews you, writes and reviews. Coming from version 0.10 or older? Install it again, because the files moved.
 
----
+## Things to say to it
 
-## Status
+- "Help me write to this partner. Here's a voice note about what we do."
+- "Here's my list of 60 investors. Who should I drop?"
+- "Do I know anyone who could introduce me? Here's my LinkedIn export."
+- "Does this sound like AI?" (paste your email)
+- "He said 'too early for us'. What do I say back?"
+- "I've sent 30 emails and heard nothing."
+- "Write the recap from this morning's call."
+- "She went quiet two weeks after a good meeting."
 
-**v0.10.0, in pilot with founders.**
+You can use the checks without an AI too:
 
-This release makes sounding human the skill's top job. New in v0.10:
+```bash
+python skills/founder-fundraising-outreach/scripts/outreach.py check email.md --facts facts.json --investors investors.csv
+python skills/founder-fundraising-outreach/scripts/outreach.py paths Connections.csv --investors investors.csv
+python skills/founder-fundraising-outreach/scripts/outreach.py reply reply.txt
+python skills/founder-fundraising-outreach/scripts/outreach.py luck --sent 8
+```
 
-- A prime directive that puts never reading as AI above every other rule, with the 2026 evidence behind it
-- A new `references/anti-ai-tells.md` field guide: a seven-layer tell catalog plus a scrub procedure the skill runs on every draft
-- A tightened, reorganized SKILL and an expanded style guide
-- Broader triggering, so the skill now also helps with general email and de-AI-ing any draft, not only fundraising
+The scripts make no network calls, so your list and your numbers stay on your machine. Inside an AI agent, your files go wherever that agent normally sends them.
 
-It's still stress-tested for fabrication, voice calibration, and edge cases (medium-thin inputs, adversarial replies, fake-pressure refusal). It's better than what most founders currently use. It's not perfect.
+## What it's based on
 
-Real-world feedback is what gets it to v1.0. If you use it and something feels off, please [open an Issue](../../issues). Bug reports are more useful than compliments.
+We read what investors have said in public this year, the few datasets that exist on investor email, and the code of other outreach and writing skills. [evidence.md](skills/founder-fundraising-outreach/references/evidence.md) lists every source with its date and what it can't tell you. A few that shaped it:
 
----
+- We tested four openings on 2,400 emails in March. ["Saw your investment in [Company]" got 2.1% replies, and "Saw your focus on [sub-sector]" got 14.6%](https://evalyze.substack.com/p/we-tested-4-investor-openers-on-2400). The looser line did better, though the winner also asked an easier question.
+- [Danielle Blount of Bold Ventures](https://pages.nasdaqcenter.org/classes/getting-the-investor-meeting) deletes emails that AI wrote. The cold email she did fund mentioned an old job of hers in passing and said why the founder thought she'd care.
+- In [a survey of 67 VCs](https://vchappens.substack.com/p/the-vc-inbound-and-a-bit-of-outbound), 87% want the deck at first contact, and other investors say not to attach one. So the skill does what each investor's page says.
+- On Evalyze, a follow-up gets a reply 4.5% of the time, about half the rate of a first email. That's worth one, and it isn't a reason to send five.
 
-## Contributing
+## What it can't do
 
-If you have a fundraising scenario the skill doesn't handle well, or a real-world pattern (a reply that worked, a follow-up that closed a meeting), open an Issue with the example. The skill improves with real-world signal, not theoretical polish.
+- It can't tell whether your facts are true. It can tell whether the email agrees with what you wrote down.
+- It can't promise replies. Nobody honest can.
+- It won't say whether AI wrote something. Those tools are wrong too often, especially about people writing in a second language.
+- A LinkedIn connection isn't a relationship. It finds names, and you know which ones would vouch for you.
+- The rules on writing to investors differ by country. [The guide](skills/founder-fundraising-outreach/references/sending-and-law.md) says what to ask a lawyer.
+- The word checks are in English.
 
----
+## What's inside
 
-## License
+```
+skills/founder-fundraising-outreach/
+  SKILL.md               how the agent works, step by step
+  references/            picking investors, intros, first emails, crawled lines, replies, diligence, sending, evidence
+  scripts/outreach.py    list, paths, check, batch, reply, compare, luck
+examples/berthwell/      an invented company's list, intros, emails and facts
+tests/                   72 tests, the 129 lines above, and prompts to try by hand
+```
 
-MIT. Use it, modify it, share it. Built for founders, free forever.
+Got an email that came out wrong? [Open an issue](https://github.com/evalyze-ai/founder-fundraising-outreach/issues) and change the names first. We make the changes ourselves and name you in the [changelog](CHANGELOG.md) if yours goes in. [CONTRIBUTING.md](CONTRIBUTING.md) says what helps most.
 
----
-
-## Built by
-
-[Evalyze](https://github.com/evalyze-ai). More tools for founders coming.
+More free skills from us: [No Slop Pitch Deck](https://github.com/evalyze-ai/no-slop-pitch-deck) and [YC Application Coach](https://github.com/evalyze-ai/yc-application-coach).

@@ -1,0 +1,12 @@
+{
+  "name": "evalyze-outreach",
+  "owner": {"name": "Evalyze", "url": "https://www.evalyze.ai"},
+  "metadata": {"description": "Investor outreach for founders"},
+  "plugins": [
+    {
+      "name": "founder-fundraising-outreach",
+      "source": "./",
+      "description": "Helps founders write to investors in their own words, and checks every number and claim first."
+    }
+  ]
+}

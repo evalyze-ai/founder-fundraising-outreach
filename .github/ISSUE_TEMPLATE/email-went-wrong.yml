@@ -1,0 +1,23 @@
+name: An email went wrong
+description: Something came out wrong, or a check complained when it shouldn't have
+body:
+  - type: markdown
+    attributes:
+      value: Please change names, firms and numbers first. Issues here are public.
+  - type: textarea
+    id: line
+    attributes:
+      label: The line, and what the check said about it
+    validations:
+      required: true
+  - type: textarea
+    id: wanted
+    attributes:
+      label: What should it have said?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which agent are you using?
+      placeholder: Claude Code
